@@ -146,7 +146,7 @@ flowchart TD
 
 ## Project Structure
 
-```text
+
 ChurnPredict-AI/
 │
 ├── app.py
@@ -185,7 +185,7 @@ ChurnPredict-AI/
     ├── preprocessing.py
     ├── train.py
     └── evaluation.py
-```
+
 
 ## Dashboard Screenshots
 
