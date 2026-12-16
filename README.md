@@ -100,18 +100,49 @@ Dataset source:
 
 ## Project Workflow
 
-1. Dataset collection
-2. Exploratory Data Analysis (EDA)
-3. Data cleaning and preprocessing
-4. Feature engineering and encoding
-5. Train-test split
-6. Model training
-7. Model comparison
-8. Model evaluation
-9. Best model selection
-10. Streamlit dashboard development
-11. Individual churn prediction
-12. Batch prediction and result export
+
+flowchart TD
+    A["IBM Telco Customer Churn Dataset"] --> B["Exploratory Data Analysis"]
+    B --> C["Data Cleaning & Preprocessing"]
+    C --> D["Feature Selection & Encoding"]
+    D --> E["Stratified Train-Test Split"]
+
+    E --> F["Logistic Regression"]
+    E --> G["Random Forest"]
+    E --> H["XGBoost"]
+
+    F --> I["Model Evaluation"]
+    G --> I
+    H --> I
+
+    I --> J["Model Comparison"]
+    J --> K["Best Model Selection"]
+    K --> L["Save Trained Model using Joblib"]
+
+    L --> M["Streamlit Application"]
+
+    M --> N["Dashboard Overview"]
+    M --> O["Customer Analytics"]
+    M --> P["Individual Churn Prediction"]
+    M --> Q["Batch CSV Prediction"]
+    M --> R["Model Performance"]
+
+    P --> S["Churn Probability & Risk Level"]
+    Q --> T["Customer-wise Predictions & CSV Download"]
+
+
+### Project Workflow Explanation
+
+1. **Data Collection:** Load the IBM Telco Customer Churn dataset containing customer demographics, services, account information, and churn labels.
+2. **Exploratory Data Analysis:** Analyze customer distribution, churn rate, missing values, and relationships between customer features and churn.
+3. **Data Preprocessing:** Convert `TotalCharges` into numeric format, handle missing values, and remove the `customerID` identifier.
+4. **Feature Preparation:** Separate the target variable from the 19 input features and apply scaling and one-hot encoding through a preprocessing pipeline.
+5. **Model Training:** Train Logistic Regression, Random Forest, and XGBoost classifiers using a stratified train-test split.
+6. **Model Evaluation:** Compare classification metrics, confusion matrices, ROC-AUC, and PR-AUC.
+7. **Model Selection:** Select Logistic Regression based on its highest F1-score among the evaluated models.
+8. **Model Persistence:** Save the trained pipelines using Joblib for reuse in the application.
+9. **Application Development:** Build an interactive Streamlit dashboard with analytics, individual prediction, model performance, and batch prediction.
+10. **Prediction Output:** Display churn probabilities, predicted classes, risk categories, and downloadable batch results.
 
 ## Project Structure
 
